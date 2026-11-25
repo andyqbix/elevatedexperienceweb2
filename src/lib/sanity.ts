@@ -29,7 +29,8 @@ let cache: Promise<Post[]> | undefined;
 /** All published articles, newest first. */
 export function getPosts(): Promise<Post[]> {
   cache ??= (async () => {
-    const url = `https://${sanity.projectId}.apicdn.sanity.io/v2024-01-01/data/query/${sanity.dataset}?query=${encodeURIComponent(QUERY)}`;
+    // Query api.sanity.io (not apicdn) so webhook-triggered rebuilds always see freshly published edits.
+    const url = `https://${sanity.projectId}.api.sanity.io/v2024-01-01/data/query/${sanity.dataset}?query=${encodeURIComponent(QUERY)}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Sanity returned ${res.status} while loading articles`);
     return ((await res.json()).result as Post[]).filter((p) => p.title && p.slug);
