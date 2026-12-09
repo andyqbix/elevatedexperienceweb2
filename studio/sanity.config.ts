@@ -41,6 +41,15 @@ export default defineConfig({
                     S.listItem().title('TikTok videos').schemaType('ajTikTok').child(S.documentTypeList('ajTikTok').title('TikTok videos').defaultOrdering(newestFirst)),
                   ]),
               ),
+            S.listItem()
+              .title('Claire Boscq')
+              .child(
+                S.list()
+                  .title('Claire Boscq')
+                  .items([
+                    S.listItem().title('Blog posts').schemaType('cbArticle').child(S.documentTypeList('cbArticle').title('Blog posts').defaultOrdering(newestFirst)),
+                  ]),
+              ),
             S.divider(),
             S.listItem().title('Authors').schemaType('author').child(S.documentTypeList('author').title('Authors')),
           ]),
