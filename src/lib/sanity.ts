@@ -75,9 +75,13 @@ export function bodyHtml(body: any[] = []) {
   return toHTML(body, {
     components: {
       block: {
+        // Keep the hero title as the page's sole <h1>; render body H1 as a large styled <h2>.
+        h1: ({ children, value }) => `<h2 class="a-h1" id="${slugify((value.children || []).map((c: any) => c.text).join(''))}">${children}</h2>`,
         h2: ({ children, value }) => `<h2 id="${slugify((value.children || []).map((c: any) => c.text).join(''))}">${children}</h2>`,
         h3: ({ children }) => `<h3>${children}</h3>`,
         h4: ({ children }) => `<h4>${children}</h4>`,
+        h5: ({ children }) => `<h4>${children}</h4>`,
+        h6: ({ children }) => `<h4>${children}</h4>`,
         blockquote: ({ children }) => `<blockquote>${children}</blockquote>`,
       },
       marks: {

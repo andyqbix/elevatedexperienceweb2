@@ -1,7 +1,8 @@
 import { defineConfig } from 'sanity';
-import { structureTool } from 'sanity/structure';
+import { structureTool, type DefaultDocumentNodeResolver } from 'sanity/structure';
 import { visionTool } from '@sanity/vision';
 import { schemaTypes } from './schemaTypes';
+import { PostPreview } from './components/PostPreview';
 
 // Project ID and dataset are public identifiers, not secrets.
 // One studio, two websites: Elevated eXperience (elevatedexperience.vip) and
@@ -9,6 +10,16 @@ import { schemaTypes } from './schemaTypes';
 // document types (post / ajArticle + ajTikTok), so content never crosses over.
 // Authors are shared.
 const newestFirst = [{ field: 'publishedAt', direction: 'desc' as const }];
+
+const defaultDocumentNode: DefaultDocumentNodeResolver = (S, { schemaType }) => {
+  if (schemaType === 'post') {
+    return S.document().views([
+      S.view.form().title('Editor'),
+      S.view.component(PostPreview).title('Preview'),
+    ]);
+  }
+  return S.document().views([S.view.form()]);
+};
 
 export default defineConfig({
   name: 'elevated-experience',
@@ -18,6 +29,7 @@ export default defineConfig({
   schema: { types: schemaTypes },
   plugins: [
     structureTool({
+      defaultDocumentNode,
       structure: (S) =>
         S.list()
           .title('Content')

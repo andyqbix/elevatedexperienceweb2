@@ -70,10 +70,21 @@ export const post = defineType({
     defineField({
       name: 'body',
       title: 'Article',
+      description: 'The title, summary, author, date and main image appear automatically at the top of the page — no need to repeat them here.',
       type: 'array',
       group: 'content',
       of: [
-        defineArrayMember({ type: 'block' }),
+        defineArrayMember({
+          type: 'block',
+          styles: [
+            { title: 'Normal', value: 'normal' },
+            { title: 'Heading 1 (Large)', value: 'h1' },
+            { title: 'Heading 2 (Section)', value: 'h2' },
+            { title: 'Heading 3 (Subheading)', value: 'h3' },
+            { title: 'Heading 4 (Small)', value: 'h4' },
+            { title: 'Quote', value: 'blockquote' },
+          ],
+        }),
         defineArrayMember({
           type: 'image',
           options: { hotspot: true },
