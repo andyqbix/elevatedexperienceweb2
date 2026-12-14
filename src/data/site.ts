@@ -29,7 +29,11 @@ export const links = {
   privacy: '/privacy-policy/',
   // External, verified destinations supplied in the brief
   diagnostic: 'https://eu.checker-soft.com/4star-je/i_survey-fill.php?SurveyID=610',
-  bookCall: 'https://bookings.cloud.microsoft/book/ElevatedExperienceLtd@elevatedexperience.vip/?ismsaljsauthenabled',
+  /** Our own page where visitors choose whose calendar to book: Claire's or Andy's. */
+  bookCall: '/book-a-call/',
+  // Personal booking calendars on HX | Hive eXperience
+  bookClaire: 'https://hive.elevatedexperience.vip/in/claire-boscq-cx-energiser/book',
+  bookAndy: 'https://hive.elevatedexperience.vip/in/andy-jarvis/book',
   hx: 'https://hive.elevatedexperience.vip/',
   hxEvents: 'https://hive.elevatedexperience.vip/events',
   hxHives: 'https://hive.elevatedexperience.vip/hives',

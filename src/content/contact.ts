@@ -51,7 +51,7 @@ export const contact = typeset({
           "Let's find a time that works and explore what's possible together.",
           'Choose a convenient slot in our calendar for an introductory conversation about your event, organisation or collaboration opportunity.',
         ],
-        button: { label: 'BOOK A CONVERSATION', href: links.bookCall, external: true },
+        button: { label: 'BOOK A CONVERSATION', href: links.bookCall, external: false },
       },
     ],
   },

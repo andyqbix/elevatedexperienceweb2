@@ -1,0 +1,80 @@
+---
+// Book a call: visitors choose to book time with Claire or with Andy.
+// Both calendars are hosted on HX | Hive eXperience.
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import { links, site } from '@/data/site';
+import heroImg from '@/assets/photos/stage-duo-wide.jpg';
+import clairePhoto from '@/assets/photos/claire-portrait-csp.jpg';
+import andyPhoto from '@/assets/photos/andy-portrait.jpg';
+
+const people = [
+  {
+    key: 'claire',
+    name: 'Claire Boscq CSP',
+    role: 'The CX Energiser',
+    text: 'Keynotes, Customer eXperience, BizShui™ and energising your people and your events.',
+    photo: clairePhoto,
+    alt: 'Claire Boscq CSP',
+    href: links.bookClaire,
+    button: 'BOOK WITH CLAIRE',
+    accent: 'accent-copper',
+    btn: 'btn-primary',
+  },
+  {
+    key: 'andy',
+    name: 'Andy Jarvis',
+    role: 'The Digital King',
+    text: 'Keynotes, digital transformation, connected systems and HX | Hive eXperience.',
+    photo: andyPhoto,
+    alt: 'Andy Jarvis',
+    href: links.bookAndy,
+    button: 'BOOK WITH ANDY',
+    accent: 'accent-gold',
+    btn: 'btn-gold',
+  },
+];
+---
+<Base title="Book a Call" description="Book a call with Claire Boscq CSP or Andy Jarvis at Elevated eXperience. Choose whose calendar suits you and pick a time." breadcrumb="Book a Call">
+  <PageHero eyebrow="LET'S TALK" title="Book a Call" image={heroImg} alt="Andy Jarvis and Claire Boscq CSP on stage together" position="70% 40%" size="compact" mobileFit>
+    <p class="hero-text">Choose who you would like to speak with, then pick a time that works for you.</p>
+  </PageHero>
+
+  <section class="section bg-charcoal">
+    <div class="atmos"></div>
+    <div class="wrap rel">
+      <div class="grid-2 people">
+        {people.map((p, i) => (
+          <article class={`glass accent-top ${p.accent} person reveal`} style={`--d:${i * 120}ms`}>
+            <div class="photo person-photo">
+              <Image src={p.photo} alt={p.alt} widths={[320, 640]} sizes="(min-width: 48rem) 12rem, 40vw" />
+            </div>
+            <h2 class="display-sm">{p.name}</h2>
+            <p class="role">{p.role}</p>
+            <p class="person-text">{p.text}</p>
+            <a class:list={['btn', 'btn-block', p.btn]} href={p.href} target="_blank" rel="noopener noreferrer">
+              {p.button} <Icon name="calendar" /><span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </article>
+        ))}
+      </div>
+      <p class="note reveal">Not sure who to pick? Either of us is happy to talk, or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rel { position: relative; }
+  .people { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); max-width: 60rem; margin-inline: auto; }
+  .person { padding: clamp(1.6rem, 2.8vw, 2.5rem); display: flex; flex-direction: column; align-items: center; text-align: center; gap: .9rem; }
+  .person-photo { width: 10rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin-bottom: .5rem; }
+  .person-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .role { font-size: .8rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-solid, var(--color-gold)); }
+  .person-text { color: rgb(255 255 255 / .8); font-size: .98rem; line-height: 1.6; margin-bottom: .5rem; }
+  .person .btn { margin-top: auto; }
+  .note { text-align: center; margin-top: clamp(2rem, 4vw, 3rem); color: rgb(255 255 255 / .75); }
+  .note a { color: var(--color-gold); text-decoration: underline; text-underline-offset: .2em; }
+  @media (min-width: 48rem) { .people { grid-template-columns: 1fr 1fr; } }
+</style>
