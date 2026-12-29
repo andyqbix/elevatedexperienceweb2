@@ -1,5 +1,5 @@
 // HX ENTERPRISE PAGE: /hx-enterprise/
-// Copy from the HX Enterprise one-pager (HX-Enterprise.pdf), brought in line with /hx-hive-experience/ (November 2026).
+// Copy from the HXEnterprise one-pager (HX-Enterprise.pdf), brought in line with /hx-hive-experience/ (November 2026).
 // Writing rules: British English, no em or en dashes, "HX | Hive eXperience" on first mention, the HX prefix on
 // every HX app name, and "white label" without a hyphen.
 // The app cards and testimonials come straight from the HX page (src/content/hx-hive-experience.ts), so the two
@@ -11,25 +11,25 @@ import { hxLanding } from '@/content/hx-hive-experience';
 
 export const hxEnterprise = typeset({
   meta: {
-    title: 'HX Enterprise: White Label Community Platform',
+    title: 'HXEnterprise: White Label Community Platform',
     description: 'Your own fully branded, completely private instance of HX | Hive eXperience, built, hosted, supported and maintained end to end, under your own name.',
   },
   hero: {
     label: 'White label community platform',
-    heading: 'HX Enterprise',
+    heading: 'HXEnterprise',
     purpose: 'Belong. Contribute. Prosper.',
     tagline: 'No ads. No algorithms. No selling your data. Just community.',
     body: 'Your own fully branded, completely private instance of the HX | Hive eXperience community platform, built, hosted, supported and maintained end to end by us. Your organisation gets a real community platform under your own name, without running any of it yourselves.',
-    primary: 'Talk to us about HX Enterprise',
+    primary: 'Talk to us about HXEnterprise',
     secondary: 'Book a Call',
-    alt: 'HX Enterprise logo',
+    alt: 'HXEnterprise logo',
   },
   problem: {
     heading: 'Too Many Platforms. Too Many Logins. Too Many Subscriptions…',
     intro: [
       'Teams or Slack for conversations. A separate system for training. Eventbrite for events. Mailchimp for newsletters. WhatsApp groups on the side. Sound familiar?',
       'Every extra tool means another login for your people, another licence for your budget and another place for information to get lost. Every hour spent chasing information and switching between systems is an hour not spent engaging your members, staff and partners.',
-      'HX Enterprise brings your conversations, events, learning, directory, marketplace and messaging together in one private platform, under your own brand. Fewer tools, lower costs, less admin and more time for the people who matter.',
+      'HXEnterprise brings your conversations, events, learning, directory, marketplace and messaging together in one private platform, under your own brand. Fewer tools, lower costs, less admin and more time for the people who matter.',
     ],
     closing: 'One Platform. Your Brand. Less Admin. More Impact.',
   },
@@ -52,7 +52,7 @@ export const hxEnterprise = typeset({
     subheading: 'Built Around People. For People. Not Advertisers.',
     intro: [
       'Your organisation deserves better than a platform designed to sell your attention, control what your people see or turn their personal information into profit.',
-      'HX Enterprise is completely private to your organisation. Your data belongs to you, not to us.',
+      'HXEnterprise is completely private to your organisation. Your data belongs to you, not to us.',
     ],
     label: 'Our promise to you…',
     points: hxLanding.promise.points,
@@ -60,7 +60,7 @@ export const hxEnterprise = typeset({
   },
   who: {
     heading: 'Built for Organisations That Bring People Together.',
-    intro: 'Whether you are connecting staff across sites, supporting members of an association, training partners or bringing alumni back together, HX Enterprise gives your people one trusted home.',
+    intro: 'Whether you are connecting staff across sites, supporting members of an association, training partners or bringing alumni back together, HXEnterprise gives your people one trusted home.',
     pills: ['Associations', 'Membership bodies', 'Companies', 'Franchises', 'Universities', 'Schools', 'Charities', 'Professional networks', 'Alumni groups'],
   },
   licence: {
@@ -91,20 +91,20 @@ export const hxEnterprise = typeset({
   cta: {
     heading: 'Ready to Bring HX to Your Organisation?',
     email: 'hx@elevatedexperience.vip',
-    primary: 'Talk to us about HX Enterprise',
+    primary: 'Talk to us about HXEnterprise',
     secondary: 'Book a Call',
   },
   faq: {
     heading: 'Frequently Asked Questions',
     items: [
-      { q: 'How is HX Enterprise different from HX?', a: 'HX is the free, public platform where anyone can join or create a Hive. HX Enterprise is your own private, white label instance of HX: your brand, your custom domain and your people only.' },
+      { q: 'How is HXEnterprise different from HX?', a: 'HX is the free, public platform where anyone can join or create a Hive. HXEnterprise is your own private, white label instance of HX: your brand, your custom domain and your people only.' },
       { q: 'Who owns our data?', a: 'You do. Your instance is private to your organisation, so the data belongs to your organisation, not to us. There are no ads, and your data is never sold.' },
-      { q: 'Where is our data hosted?', a: 'We host HX Enterprise on AWS, through Vercel, and can pin it to any AWS region you choose, so your data stays where your organisation needs it. If you would rather host and support it yourselves, it can run on any hosting provider of your choice.' },
+      { q: 'Where is our data hosted?', a: 'We host HXEnterprise on AWS, through Vercel, and can pin it to any AWS region you choose, so your data stays where your organisation needs it. If you would rather host and support it yourselves, it can run on any hosting provider of your choice.' },
       { q: 'Can we choose which apps our people see?', a: 'Yes. Every HX app is included in your licence, and you can switch any of them on or off at any time.' },
       { q: 'Is there an app?', a: 'Yes. You get native apps for Android and Windows plus a web app that installs on phones and desktops, all under your own name.' },
       { q: 'What does it cost?', a: '£498 per month for your organisation, plus 98p per month for each active user. That covers hosting, maintenance, updates and support, with no separate bills.' },
       { q: 'What counts as an active user?', a: 'Anyone you give an account to. If a person has an account on your instance, they count as an active user and are included in your monthly bill.' },
-      { q: 'When can we start?', a: 'HX Enterprise is available now. Get in touch or book a call and we will walk you through setting up your instance.' },
+      { q: 'When can we start?', a: 'HXEnterprise is available now. Get in touch or book a call and we will walk you through setting up your instance.' },
       { q: 'Who is behind HX?', a: 'HX is created by Andy Jarvis and Claire Boscq and powered by Elevated eXperience™, from Elevated eXperience Ltd, registered in Jersey.' },
     ],
   },

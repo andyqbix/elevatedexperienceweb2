@@ -29,7 +29,7 @@ export const pages = [
   { name: 'Resources', path: links.resources, content: resources },
   { name: 'Our Books', path: links.books, content: books },
   { name: 'HX | Hive eXperience', path: links.hxPage, content: hx },
-  { name: 'HX Enterprise', path: links.hxEnterprise, content: hxEnterprise },
+  { name: 'HXEnterprise', path: links.hxEnterprise, content: hxEnterprise },
   { name: 'Contact', path: links.contact, content: contact },
 ].map((p) => ({ ...p, url: abs(p.path), description: (p.content as any).meta.description as string }));
 

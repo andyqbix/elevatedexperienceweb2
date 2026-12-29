@@ -1,5 +1,5 @@
 ---
-// HX Enterprise page: /hx-enterprise/
+// HXEnterprise page: /hx-enterprise/
 // Sits under Resources in the menu, after HX | Hive eXperience. Same fonts, app icons and screens as
 // /hx-hive-experience/, with the HXEnterprise brand palette: brushed copper, deep bronze and graphite.
 // Copy: src/content/hx-enterprise.ts (app cards and testimonials are shared with the HX page).
@@ -33,12 +33,12 @@ const lazy = { loading: 'lazy' as const, decoding: 'async' as const };
 
 const abs = (p: string) => new URL(p, site.url).href;
 const og = await getImage({ src: share, format: 'jpg', width: 1200, height: 630 });
-const mail = `mailto:${c.cta.email}?subject=HX%20Enterprise`;
+const mail = `mailto:${c.cta.email}?subject=HXEnterprise`;
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
 const schema = [
   {
-    '@type': 'Service', '@id': abs(links.hxEnterprise) + '#service', name: 'HX Enterprise', serviceType: 'White label community platform',
+    '@type': 'Service', '@id': abs(links.hxEnterprise) + '#service', name: 'HXEnterprise', serviceType: 'White label community platform',
     description: c.meta.description, url: abs(links.hxEnterprise), provider: { '@id': site.url + '/#organization' }, areaServed: 'Worldwide',
     offers: [
       { '@type': 'Offer', name: 'Platform licence', price: '498', priceCurrency: 'GBP', description: c.pricing.platform.unit },
@@ -54,7 +54,7 @@ const schema = [
 <Base
   title={c.meta.title}
   description={c.meta.description}
-  breadcrumb="HX Enterprise"
+  breadcrumb="HXEnterprise"
   parent={{ name: 'Resources', href: links.resources }}
   shareImage={{ src: abs(og.src), alt: c.hero.alt }}
   schema={schema}

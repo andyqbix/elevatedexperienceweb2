@@ -190,8 +190,8 @@ export const hxLanding = typeset({
       { q: 'How do you keep the community safe?', a: 'Every account should be a real person. Fake accounts are not allowed and are removed by Hive admins.' },
       {
         q: 'Can my organisation have its own private version?',
-        a: 'Yes. HX Enterprise is a private, white label instance of HX for organisations. Get in touch and we will walk you through it.',
-        links: [{ label: 'Find out about HX Enterprise', href: links.hxEnterprise, external: false }],
+        a: 'Yes. HXEnterprise is a private, white label instance of HX for organisations. Get in touch and we will walk you through it.',
+        links: [{ label: 'Find out about HXEnterprise', href: links.hxEnterprise, external: false }],
       },
       { q: 'Who is behind HX?', a: 'HX is created by Andy Jarvis and Claire Boscq and powered by Elevated eXperience™, from Elevated eXperience Ltd, registered in Jersey.' },
     ],
