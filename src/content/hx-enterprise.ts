@@ -22,7 +22,7 @@ export const hxEnterprise = typeset({
     body: 'Your own fully branded, completely private instance of the HX | Hive eXperience community platform, built, hosted, supported and maintained end to end by us. Your organisation gets a real community platform under your own name, without running any of it yourselves.',
     primary: 'Talk to us about HX Enterprise',
     secondary: 'Book a Call',
-    alt: 'The HX Belonging Knot with the HX logo at its centre, in copper.',
+    alt: 'HX Enterprise logo',
   },
   problem: {
     heading: 'Too Many Platforms. Too Many Logins. Too Many Subscriptions…',

@@ -1,14 +1,18 @@
 ---
 // HX Enterprise page: /hx-enterprise/
-// Sits under Resources in the menu, after HX | Hive eXperience. Same HX palette, fonts, app icons and screens
-// as /hx-hive-experience/, so the two pages look and read as one family.
+// Sits under Resources in the menu, after HX | Hive eXperience. Same fonts, app icons and screens as
+// /hx-hive-experience/, with the HXEnterprise brand palette: brushed copper, deep bronze and graphite.
 // Copy: src/content/hx-enterprise.ts (app cards and testimonials are shared with the HX page).
-import { Picture, getImage } from 'astro:assets';
+import { Image, Picture, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '@/layouts/Base.astro';
 import { hxEnterprise as c } from '@/content/hx-enterprise';
 import { links, site } from '@/data/site';
-import knotFallback from '@/assets/hx/hx-hero-mobile.png';
+import copper from '@/assets/hx/enterprise/brushed-copper.jpg';
+import entLogo from '@/assets/hx/enterprise/hx-enterprise-logo.png';
+import openKnot from '@/assets/hx/enterprise/open-knot-graphite.png';
+import blackKnot from '@/assets/hx/enterprise/knot-graphite.png';
+import share from '@/assets/hx/enterprise/share.jpg';
 import homeFallback from '@/assets/hx/hx-feature-home.png';
 
 // Find a supplied image in src/assets/hx/landing/ by file name (any extension, ignoring case and accents), as on the HX page.
@@ -19,20 +23,16 @@ const asset = (name: string): ImageMetadata | undefined => {
   return key ? supplied[key] : undefined;
 };
 
-const knotSupplied = asset('hx-belonging-knot');
-const knot = knotSupplied ?? knotFallback;
-// The knot with the full "HX HIVE eXperience" logo, as in the HX page hero, never shown larger than its real size.
-const heroKnot = asset('hx-hero-knot');
 const screenHome = asset('hx-screen-home') ?? homeFallback;
 const phones = c.modules.inAction.map((p) => ({ ...p, src: asset(p.img) })).filter((p) => p.src) as (typeof c.modules.inAction[number] & { src: ImageMetadata })[];
 const cards = c.modules.items.map((a) => ({ ...a, img: asset(a.icon), nameBreakable: a.name.replace(/([a-zé])([A-Z])/g, '$1<wbr>$2') }));
 
-const opaque = [knotFallback, homeFallback, screenHome];
+const opaque = [homeFallback, screenHome];
 const fallbackOf = (img: ImageMetadata) => (img.format === 'png' && !opaque.includes(img) ? 'png' : 'jpg') as 'png' | 'jpg';
 const lazy = { loading: 'lazy' as const, decoding: 'async' as const };
 
 const abs = (p: string) => new URL(p, site.url).href;
-const og = await getImage({ src: knot, format: 'jpg', width: 1200, height: 630, fit: 'contain', background: '#2F2F2F' } as any);
+const og = await getImage({ src: share, format: 'jpg', width: 1200, height: 630 });
 const mail = `mailto:${c.cta.email}?subject=HX%20Enterprise`;
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
@@ -62,6 +62,8 @@ const schema = [
   <div class="hxl">
     <!-- HERO -->
     <section class="hero dark">
+      <Image class="hero-metal" src={copper} alt="" widths={[800, 1400, 2000, 2400]} sizes="100vw" loading="eager" />
+      <div class="hero-shade"></div>
       <div class="wrap hero-grid">
         <div>
           <p class="label">{c.hero.label}</p>
@@ -74,15 +76,10 @@ const schema = [
             <a class="btn-hx btn-hx-ghost" href={links.bookCall}>{c.hero.secondary}</a>
           </div>
         </div>
-        {heroKnot ? (
-          <div class="hero-art hero-art-logo">
-            <Picture src={heroKnot} alt={c.hero.alt} widths={[heroKnot.width]} sizes={`${heroKnot.width}px`} formats={['webp']} fallbackFormat="png" loading="eager" fetchpriority="high" decoding="async" />
-          </div>
-        ) : (
-          <div class:list={['hero-art', !knotSupplied && 'knot-blend']}>
-            <Picture src={knot} alt={c.hero.alt} widths={[400, 600, 800]} sizes="(min-width: 64rem) 26rem, (min-width: 30rem) 20rem, 72vw" formats={['webp']} fallbackFormat="png" loading="eager" fetchpriority="high" decoding="async" />
-          </div>
-        )}
+        <div class="hero-art">
+          <Image class="art-knot" src={openKnot} alt="" widths={[400, 700, 1000]} sizes="(min-width: 64rem) 32rem, 88vw" loading="eager" />
+          <Image class="art-logo" src={entLogo} alt={c.hero.alt} widths={[360, 640, 960]} sizes="(min-width: 64rem) 22rem, 60vw" loading="eager" fetchpriority="high" />
+        </div>
       </div>
     </section>
 
@@ -142,6 +139,7 @@ const schema = [
     <!-- THE PROMISE -->
     <section class="sec dark">
       <div class="wrap">
+        <Image class="promise-knot" src={blackKnot} alt="" widths={[320, 640]} sizes="20rem" loading="lazy" />
         <div class="promise-head reveal">
           <h2 class="h2">{c.promise.heading}</h2>
           <p class="promise-sub">{c.promise.subheading}</p>
@@ -256,7 +254,7 @@ const schema = [
 
 <style>
   .hxl {
-    --hx-graphite: #2f2f2f;
+    --hx-graphite: #2e2e2e;
     --hx-ivory: #f8f4ec;
     --hx-copper: #b96e50;
     --hx-bronze: #9a4e25;
@@ -274,7 +272,11 @@ const schema = [
   .hxl :focus-visible { outline: 3px solid var(--hx-sand); outline-offset: 3px; border-radius: 2px; }
   .ivory :focus-visible { outline-color: var(--hx-bronze); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .dark { background: var(--hx-graphite); color: var(--hx-ivory); }
+  /* Banner sections: Deep Bronze with ivory text, Pale Peach accents and graphite buttons */
+  .dark { --hx-sand: var(--hx-peach); background: var(--hx-bronze); color: var(--hx-ivory); }
+  .dark .btn-hx:not(.btn-hx-ghost) { background: var(--hx-graphite); border-color: var(--hx-graphite); }
+  .dark .btn-hx:not(.btn-hx-ghost):hover { background: var(--hx-umber); border-color: var(--hx-umber); }
+  .dark .label, .dark .promise-label, .dark .link-sand { color: var(--hx-ivory); }
   .ivory { background: var(--hx-ivory); color: var(--hx-graphite); }
   .sec { position: relative; padding-block: clamp(4.5rem, 9vw, 7rem); }
   .sec-rule::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--hx-line); }
@@ -296,14 +298,20 @@ const schema = [
   .purpose { margin-top: 1rem; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.2rem, 1.8vw, 1.5rem); color: var(--hx-sand); }
   .tagline { margin-top: .4rem; font-style: italic; font-size: 1.05rem; color: var(--hx-ivory); opacity: .9; }
   .hero-text { margin-top: 1.5rem; font-size: clamp(1.1rem, 1.5vw, 1.2rem); line-height: 1.65; max-width: 40rem; }
-  .hero-art { width: min(72%, 20rem); justify-self: center; }
-  .hero-art.hero-art-logo { width: min(100%, 25rem); }
-  .hero-art :global(img) { display: block; width: 100%; height: auto; }
-  .knot-blend :global(img) { -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 71%); mask-image: radial-gradient(circle, #000 58%, transparent 71%); }
+  .hero { position: relative; isolation: isolate; overflow: hidden; }
+  /* The copper site logo needs a dark bar behind it here, so the menu starts solid instead of see-through */
+  :global(body .site-header.site-header::before) { opacity: 1; }
+  .hero-metal { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+  /* Deep Bronze behind the words, clearing to bright brushed copper behind the logo and knot */
+  .hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(46 30 20 / .75), transparent 7rem), linear-gradient(180deg, rgb(138 68 31 / .97) 0 52%, rgb(138 68 31 / 0) 72%); }
+  .hero-art { position: relative; width: min(100%, 24rem); aspect-ratio: 1; justify-self: center; }
+  .hero-art :global(img) { position: absolute; height: auto; }
+  .hero-art :global(.art-knot) { top: 0; right: 0; width: 84%; filter: drop-shadow(0 .6rem .6rem rgb(60 25 8 / .45)); }
+  .hero-art :global(.art-logo) { left: 0; bottom: 3%; width: 56%; filter: drop-shadow(0 .35rem .5rem rgb(60 25 8 / .35)); }
   @media (min-width: 64rem) {
-    .hero-grid { grid-template-columns: 1.2fr .8fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); min-height: min(90svh, 46rem); }
-    .hero-art { width: 100%; max-width: 26rem; justify-self: end; }
-    .hero-art-logo { max-width: 25rem; justify-self: center; }
+    .hero-grid { grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); min-height: min(90svh, 46rem); }
+    .hero-art { width: 100%; max-width: 34rem; justify-self: end; }
+    .hero-shade { background: linear-gradient(180deg, rgb(46 30 20 / .75), transparent 8rem), linear-gradient(90deg, rgb(138 68 31 / .97) 0 42%, rgb(138 68 31 / 0) 66%); }
   }
 
   /* Buttons: flat Copper with ivory text, Deep Bronze on hover. 19px bold for AA contrast as large text. */
@@ -345,6 +353,8 @@ const schema = [
   .phone-text { margin-top: .4rem; font-size: .98rem; line-height: 1.55; }
 
   /* Promise */
+  .promise-knot { display: none; }
+  @media (min-width: 64rem) { .promise-knot { display: block; position: absolute; top: clamp(4rem, 7vw, 6rem); right: max(var(--gutter), calc((100% - 82rem) / 2 + var(--gutter))); width: 17rem; height: auto; } }
   .promise-sub { margin-top: 1rem; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.3; color: var(--hx-sand); }
   .promise-intro { margin-top: 1.15rem; font-size: 1.075rem; line-height: 1.7; color: var(--hx-ivory); max-width: 62ch; }
   .promise-head > .promise-sub + .promise-intro { margin-top: 1.5rem; }
