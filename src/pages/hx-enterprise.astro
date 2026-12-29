@@ -42,7 +42,7 @@ const schema = [
     description: c.meta.description, url: abs(links.hxEnterprise), provider: { '@id': site.url + '/#organization' }, areaServed: 'Worldwide',
     offers: [
       { '@type': 'Offer', name: 'Platform licence', price: '498', priceCurrency: 'GBP', description: c.pricing.platform.unit },
-      { '@type': 'Offer', name: 'Per user', price: '0.98', priceCurrency: 'GBP', description: `${c.pricing.seat.unit}, ${c.pricing.seat.terms.toLowerCase()}` },
+      { '@type': 'Offer', name: 'Per user', price: '0.98', priceCurrency: 'GBP', description: `${c.pricing.seat.unit}. ${c.pricing.seat.terms}` },
     ],
   },
   {
@@ -74,6 +74,7 @@ const schema = [
           <div class="actions">
             <a class="btn-hx" href={mail}>{c.hero.primary}</a>
             <a class="btn-hx btn-hx-ghost" href={links.bookCall}>{c.hero.secondary}</a>
+            <a class="btn-hx btn-hx-ghost" href={links.hxEnterpriseSite}>{c.hero.visit}</a>
           </div>
         </div>
         <div class="hero-art">
@@ -186,6 +187,7 @@ const schema = [
           <p class="price-row price-row-2"><span class="price-mid">{c.pricing.seat.price}</span> <span class="price-unit">{c.pricing.seat.unit}</span></p>
           <p class="price-terms">{c.pricing.seat.terms}</p>
           <p class="price-note">{c.pricing.note} <strong>{c.pricing.noteBold}</strong></p>
+          <p class="price-note"><strong>{c.pricing.sector}</strong> <a class="link-sand" href={mail}>{c.pricing.sectorLink}</a></p>
         </aside>
       </div>
       <ul class="wrap assurances reveal">
@@ -217,6 +219,7 @@ const schema = [
         <div class="actions actions-center">
           <a class="btn-hx" href={mail}>{c.cta.primary}</a>
           <a class="btn-hx btn-hx-ghost" href={links.bookCall}>{c.cta.secondary}</a>
+          <a class="btn-hx btn-hx-ghost" href={links.hxEnterpriseSite}>{c.cta.visit}</a>
         </div>
       </div>
     </section>
@@ -389,7 +392,7 @@ const schema = [
   .price-big { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 5vw, 3.4rem); line-height: 1; }
   .price-row-2 { padding-top: 1.25rem; border-top: 1px solid rgb(248 244 236 / .2); }
   .price-mid { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 3.5vw, 2.4rem); line-height: 1; color: var(--hx-peach); }
-  .price-terms { margin-top: .5rem; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.2; color: var(--hx-peach); }
+  .price-terms { margin-top: .5rem; text-wrap: balance; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.2; color: var(--hx-peach); }
   .price-unit { font-size: .98rem; }
   .price-note { margin-top: 1.5rem; font-size: .98rem; line-height: 1.6; }
   .price-note strong { font-weight: 700; }

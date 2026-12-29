@@ -26,6 +26,7 @@ export const links = {
   books: '/books/',
   hxPage: '/hx-hive-experience/',
   hxEnterprise: '/hx-enterprise/',
+  hxEnterpriseSite: 'https://hxenterprise.digital/',
   contact: '/contact/',
   privacy: '/privacy-policy/',
   // External, verified destinations supplied in the brief
