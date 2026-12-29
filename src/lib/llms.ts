@@ -10,6 +10,7 @@ import { experiences } from '@/content/experiences';
 import { masterclass } from '@/content/masterclass';
 import { coachsulting } from '@/content/coachsulting';
 import { resources } from '@/content/resources';
+import { books } from '@/content/books';
 import { contact } from '@/content/contact';
 import { hxLanding as hx } from '@/content/hx-hive-experience';
 import { hxEnterprise } from '@/content/hx-enterprise';
@@ -26,6 +27,7 @@ export const pages = [
   { name: 'Executive Masterclasses', path: links.masterclass, content: masterclass },
   { name: 'Coachsulting', path: links.coachsulting, content: coachsulting },
   { name: 'Resources', path: links.resources, content: resources },
+  { name: 'Our Books', path: links.books, content: books },
   { name: 'HX | Hive eXperience', path: links.hxPage, content: hx },
   { name: 'HX Enterprise', path: links.hxEnterprise, content: hxEnterprise },
   { name: 'Contact', path: links.contact, content: contact },

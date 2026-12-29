@@ -23,6 +23,7 @@ export const links = {
   masterclass: '/executive-masterclass/',
   coachsulting: '/coachsulting/',
   resources: '/resources/',
+  books: '/books/',
   hxPage: '/hx-hive-experience/',
   hxEnterprise: '/hx-enterprise/',
   contact: '/contact/',
@@ -55,7 +56,7 @@ export const nav: NavItem[] = [
   { label: 'Masterclasses', href: links.masterclass },
   { label: 'Coachsulting', href: links.coachsulting },
   { label: 'eXperiences', href: links.experiences },
-  { label: 'Resources', href: links.resources, children: [{ label: 'HX | Hive eXperience', href: links.hxPage }, { label: 'HX Enterprise', href: links.hxEnterprise }] },
+  { label: 'Resources', href: links.resources, children: [{ label: 'Our Books', href: links.books }, { label: 'HX | Hive eXperience', href: links.hxPage }, { label: 'HX Enterprise', href: links.hxEnterprise }] },
   { label: 'Contact', href: links.contact },
 ];
 /** Every page in menu order, sub-pages included (footer). */

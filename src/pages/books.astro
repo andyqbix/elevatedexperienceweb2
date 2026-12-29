@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '@/layouts/Base.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/Icon.astro';
+import { books as c } from '@/content/books';
+import { site, links } from '@/data/site';
+import { rich } from '@/lib/text';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/books/*.jpg', { eager: true });
+const cover = (key: string) => files[`../assets/books/${key}.jpg`].default;
+const all = [...c.featured, ...c.shelf];
+const alt = (b: { title: string; author: string }) => `Front cover of ${b.title} by ${b.author}`;
+
+const schema = all.map((b) => ({
+  '@type': 'Book', '@id': `${site.url}${links.books}#${b.key}`, name: b.title, alternativeHeadline: b.subtitle, url: `${site.url}${links.books}#${b.key}`,
+  author: { '@id': `${site.url}/#${b.author.startsWith('Andy') ? 'andy-jarvis' : 'claire-boscq'}` }, sameAs: b.href, inLanguage: 'en',
+}));
+---
+<Base title={c.meta.title} description={c.meta.description} breadcrumb="Our Books" parent={{ name: 'Resources', href: links.resources }} schema={schema}>
+  <section class="b-hero">
+    <div class="atmos atmos-gold"></div>
+    <div class="wrap b-inner">
+      <p class="eyebrow">{c.hero.eyebrow}</p>
+      <h1 class="display-xl b-title">{c.hero.heading}</h1>
+      <p class="kicker metal-gold b-line">{c.hero.line}</p>
+      <p class="b-text">{c.hero.text}</p>
+    </div>
+    <div class="wrap shelf-wrap">
+      <ul class="shelf">
+        {all.map((b, i) => (
+          <li style={`--i:${i}`}>
+            <a class="stand" href={`#${b.key}`} aria-label={`${b.title} by ${b.author}`}>
+              <span class="book"><Image src={cover(b.key)} alt="" widths={[200, 320, 480]} sizes="(min-width: 64rem) 12rem, 28vw" loading="eager" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-charcoal">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">{c.latest.eyebrow}</p>
+        <h2 class="display-lg mt-6">{c.latest.heading}</h2>
+      </div>
+      {c.featured.map((b) => (
+        <article class={`feat feat-${b.key}`} id={b.key}>
+          <div class="feat-cover reveal"><span class="book big"><Image src={cover(b.key)} alt={alt(b)} widths={[320, 480, 640]} sizes="(min-width: 64rem) 22rem, 62vw" /></span></div>
+          <div class="feat-copy reveal">
+            <p class="by">{b.author} <span>{b.published}</span></p>
+            <h3 class="display-md">{b.title}</h3>
+            <p class="kicker sub">{b.subtitle}</p>
+            <div class="prose-ee">{b.body.map((p) => <p set:html={rich(p)} />)}</div>
+            <div class="inside">
+              <p class="inside-label">{c.insideLabel}</p>
+              <ul class="tick-list">{b.inside.map((t) => <li>{t}</li>)}</ul>
+            </div>
+            <a class="btn btn-gold" href={b.href} target="_blank" rel="noopener noreferrer" aria-label={`Buy ${b.title} on Amazon (opens in a new tab)`}>{c.buy} <Icon name="external" /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section on-light">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">{c.more.eyebrow}</p>
+        <h2 class="display-lg mt-6">{c.more.heading}</h2>
+        <p class="lede">{c.more.text}</p>
+      </div>
+      <div class="more">
+        {c.shelf.map((b, i) => (
+          <article class="item reveal" id={b.key} style={`--d:${(i % 2) * 120}ms`}>
+            <span class="book"><Image src={cover(b.key)} alt={alt(b)} widths={[240, 360, 480]} sizes="(min-width: 48rem) 13rem, 40vw" /></span>
+            <div class="item-copy">
+              <p class="by">{b.author} <span>{b.published}</span></p>
+              <h3 class="display-sm">{b.title}</h3>
+              <p class="item-sub">{b.subtitle}</p>
+              {'badge' in b && <p class="badge"><Icon name="star" /> {b.badge}</p>}
+              <p class="item-text">{b.text}</p>
+              <a class="link-arrow" href={b.href} target="_blank" rel="noopener noreferrer" aria-label={`Buy ${b.title} on Amazon (opens in a new tab)`}>{c.buy} <Icon name="external" /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand eyebrow={c.cta.eyebrow} heading={c.cta.heading} body={c.cta.body} buttons={[c.cta.buttons[0], { ...c.cta.buttons[1], style: 'ghost' }]} />
+</Base>
+
+<style>
+  .b-hero { position: relative; overflow: hidden; background: radial-gradient(90% 60% at 50% 100%, #33201a 0%, var(--color-ink) 70%); }
+  .b-inner { position: relative; padding-top: calc(var(--header-h) + clamp(3rem, 8vh, 5.5rem)); }
+  .b-title { max-width: 15ch; margin-top: 1.5rem; }
+  .b-line { margin-top: 1.5rem; max-width: 46ch; }
+  .b-text { margin-top: 1.1rem; max-width: 60ch; color: rgb(255 255 255 / .84); }
+
+  /* A cover turned slightly, with the page edges showing on its right-hand side */
+  .book { --t: .9rem; position: relative; display: block; transform: perspective(60rem) rotateY(-16deg); transform-origin: 50% 100%; transition: transform .6s var(--ease-flow); filter: drop-shadow(0 1.4rem 1.4rem rgb(0 0 0 / .45)); }
+  .book.big { --t: 1.5rem; }
+  .book :global(img) { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: 2px 4px 4px 2px; }
+  .book::before { content: ""; position: absolute; z-index: 0; top: 1.2%; bottom: 1.2%; right: calc(var(--t) * -.62); width: var(--t); border-radius: 0 3px 3px 0; background: repeating-linear-gradient(90deg, #f3ecdd 0 1px, #cfc5b1 1px 2px); }
+  .book::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(90deg, rgb(0 0 0 / .28) 0, rgb(255 255 255 / .2) 2.2%, rgb(0 0 0 / .14) 4%, transparent 8%); }
+
+  .shelf-wrap { position: relative; margin-top: clamp(3rem, 6vw, 4.5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.1rem, 3vw, 2.4rem); }
+  .shelf li { display: flex; align-items: flex-end; padding: 1.75rem .5rem 0 0; border-bottom: .55rem solid #6b3a2c; animation: stand .9s var(--ease-flow) both; animation-delay: calc(.12s * var(--i) + .2s); position: relative; }
+  /* The board runs unbroken beneath the gaps */
+  .shelf li:not(:nth-child(3n))::after { content: ""; z-index: 1; position: absolute; left: 100%; bottom: -.55rem; height: .55rem; width: clamp(1.1rem, 3vw, 2.4rem); background: #6b3a2c; }
+  .stand { display: block; width: 100%; }
+  .stand .book { filter: drop-shadow(0 -.2rem .8rem rgb(0 0 0 / .4)); }
+  .stand:hover .book, .stand:focus-visible .book { transform: perspective(60rem) rotateY(0deg) translateY(-.6rem); }
+  @keyframes stand { from { opacity: 0; transform: translateY(2rem); } }
+  @media (min-width: 48rem) {
+    .shelf { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .shelf li:nth-child(3)::after { content: ""; z-index: 1; position: absolute; left: 100%; bottom: -.55rem; height: .55rem; width: clamp(1.1rem, 3vw, 2.4rem); background: #6b3a2c; }
+  }
+
+  .by { font-size: .9rem; font-weight: 700; }
+  .by span { font-weight: 500; opacity: .72; margin-left: .6rem; }
+  .feat { display: grid; gap: 2.5rem; margin-top: clamp(3rem, 6vw, 5rem); padding: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 4.5rem); border-radius: 1.25rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .feat-when-work-works { background: linear-gradient(125deg, #6a4a12, #2c2110 70%); }
+  .feat-digital-king { background: linear-gradient(235deg, #0a3f7c, #0a1a31 70%); }
+  .feat-cover { width: min(62vw, 21rem); margin-inline: auto; }
+  .feat-copy { display: grid; justify-items: start; gap: 1.1rem; align-content: center; min-width: 0; }
+  .feat .by { color: var(--color-gold-pale); }
+  .feat .sub { color: rgb(255 255 255 / .92); max-width: 34ch; }
+  .feat .prose-ee { color: rgb(255 255 255 / .86); }
+  .inside { display: grid; gap: .8rem; margin-block: .4rem .8rem; --accent-solid: var(--color-gold); }
+  .inside-label { font-weight: 700; }
+  @media (min-width: 64rem) {
+    .feat { grid-template-columns: 21rem minmax(0, 1fr); gap: clamp(3.5rem, 7vw, 6.5rem); align-items: center; }
+    .feat-digital-king { grid-template-columns: minmax(0, 1fr) 21rem; }
+    .feat-digital-king .feat-cover { order: 2; }
+  }
+
+  .more { display: grid; gap: clamp(3rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 4.5rem); margin-top: clamp(3rem, 6vw, 4.5rem); }
+  .item { display: grid; grid-template-columns: minmax(7rem, 38%) minmax(0, 1fr); gap: clamp(1.6rem, 3vw, 2.5rem); align-items: start; scroll-margin-top: calc(var(--header-h) + 2rem); }
+  .item .book { filter: drop-shadow(0 1rem 1.1rem rgb(82 38 29 / .35)); }
+  .item-copy { display: grid; justify-items: start; gap: .7rem; min-width: 0; }
+  .item .by { color: var(--color-copper-deep); }
+  .item-sub { font-weight: 600; line-height: 1.45; }
+  .item-text { color: #3f4248; font-size: 1rem; line-height: 1.65; }
+  .badge { display: flex; align-items: center; gap: .5rem; font-size: .88rem; font-weight: 700; line-height: 1.35; color: #6e4c0c; }
+  .badge :global(svg) { flex: none; width: 1.1rem; height: 1.1rem; }
+  @media (min-width: 72rem) { .more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 34rem) { .item { grid-template-columns: 1fr; } .item .book { width: 11rem; } }
+</style>
