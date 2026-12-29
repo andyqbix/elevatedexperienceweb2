@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
 import CtaBand from '@/components/CtaBand.astro';
+import AvailabilityForm from '@/components/AvailabilityForm.astro';
 import LogoStrip from '@/components/LogoStrip.astro';
 import Testimonials from '@/components/Testimonials.astro';
 import VideoCard from '@/components/VideoCard.astro';
@@ -181,7 +182,9 @@ const theme = {
     <LogoStrip />
   </section>
 
-  <CtaBand eyebrow={c.cta.eyebrow} heading={c.cta.heading} body={c.cta.body} closing={c.cta.closing} buttons={[{ label: c.cta.button.label, href: c.cta.button.href }]} />
+  <CtaBand eyebrow={c.cta.eyebrow} heading={c.cta.heading} body={c.cta.body} closing={c.cta.closing} buttons={[{ label: c.cta.button.label, href: c.cta.button.href, style: 'ghost' }]}>
+    <AvailabilityForm slot="aside" />
+  </CtaBand>
 </Base>
 
 <script>

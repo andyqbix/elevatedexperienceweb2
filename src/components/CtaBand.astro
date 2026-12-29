@@ -1,16 +1,19 @@
 ---
 // Closing call to action used at the foot of each page.
+// Anything placed in the "aside" slot (e.g. a form) sits on the right, with the text on the left.
 import Icon from '@/components/Icon.astro';
 import { rich } from '@/lib/text';
 interface Btn { label: string; href: string; external?: boolean; style?: 'primary' | 'ghost' }
 interface Props { eyebrow: string; heading: string; body?: string[]; closing?: string; buttons: Btn[]; tone?: 'copper' | 'dark' }
 const { eyebrow, heading, body = [], closing, buttons, tone = 'copper' } = Astro.props;
+const split = Astro.slots.has('aside');
 ---
 <section class:list={['section', 'cta-band', tone === 'copper' ? 'on-copper' : 'bg-ink']}>
   {tone === 'dark' && <div class="atmos atmos-gold"></div>}
-  <div class="wrap-narrow inner">
+  <div class:list={split ? ['wrap', 'split'] : ['wrap-narrow']}>
+  <div class="inner">
     <p class="eyebrow no-rule reveal">{eyebrow}</p>
-    <h2 class="display-lg reveal">{heading}</h2>
+    <h2 class:list={[split ? 'display-md' : 'display-lg', 'reveal']}>{heading}</h2>
     {body.map((p) => <p class="text reveal" set:html={rich(p)} />)}
     {closing && <p class="closing reveal">{closing}</p>}
     <div class="buttons reveal">
@@ -20,6 +23,8 @@ const { eyebrow, heading, body = [], closing, buttons, tone = 'copper' } = Astro
         </a>
       ))}
     </div>
+  </div>
+  {split && <div class="aside reveal"><slot name="aside" /></div>}
   </div>
 </section>
 
@@ -32,4 +37,10 @@ const { eyebrow, heading, body = [], closing, buttons, tone = 'copper' } = Astro
   .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1rem; }
   .on-copper :global(.btn-ghost) { border-color: rgb(255 255 255 / .55); }
   .on-copper :global(.btn-ghost:hover) { border-color: #fff; background: rgb(255 255 255 / .1); }
+  .wrap-narrow, .split { position: relative; }
+  .split { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
+  .split > * { min-width: 0; }
+  .split .inner { text-align: left; justify-items: start; align-content: start; }
+  .split .buttons { justify-content: flex-start; }
+  @media (min-width: 64rem) { .split { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; } }
 </style>
