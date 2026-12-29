@@ -186,7 +186,7 @@ const schema = [
           <p class="price-row"><span class="price-big">{c.pricing.platform.price}</span> <span class="price-unit">{c.pricing.platform.unit}</span></p>
           <p class="price-row price-row-2"><span class="price-mid">{c.pricing.seat.price}</span> <span class="price-unit">{c.pricing.seat.unit}</span></p>
           <p class="price-terms">{c.pricing.seat.terms}</p>
-          <p class="price-note">{c.pricing.note} <strong>{c.pricing.noteBold}</strong></p>
+          <p class="price-note">{c.pricing.note} <strong>{c.pricing.noteBold}</strong> {c.pricing.tax}</p>
           <p class="price-note"><strong>{c.pricing.sector}</strong> <a class="link-sand" href={mail}>{c.pricing.sectorLink}</a></p>
         </aside>
       </div>
