@@ -102,7 +102,7 @@ export const hxEnterprise = typeset({
   faq: {
     heading: 'Frequently Asked Questions',
     items: [
-      { q: 'How is HXEnterprise different from HX?', a: 'HX is the free, public platform where anyone can join or create a Hive. HXEnterprise is your own private, white label instance of HX: your brand, your custom domain and your people only.' },
+      { q: 'How is HXEnterprise different from HX?', a: 'HX is our free, public platform, where anyone aged 16 or over can join or create a Hive. HXEnterprise is your own private, secure, white label instance of HX: your brand, your custom domain and your people only. People of any age can be welcome, because you decide who joins and set your own minimum age.' },
       { q: 'Who owns our data?', a: 'You do. Your instance is private to your organisation, so the data belongs to your organisation, not to us. There are no ads, and your data is never sold.' },
       { q: 'Where is our data hosted?', a: 'HXEnterprise is cloud based. We host it for you on AWS, through Vercel, and look after it, so there is nothing for you to run.' },
       { q: 'Can we choose which apps our people see?', a: 'Yes. Every HX app is included in your licence, and you can switch any of them on or off at any time.' },
