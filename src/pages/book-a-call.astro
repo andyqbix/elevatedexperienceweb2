@@ -15,6 +15,7 @@ const people = [
     key: 'claire',
     name: 'Claire Boscq CSP',
     role: 'The CX Energiser',
+    position: 'CEO and Co-Founder of Elevated eXperience',
     text: 'Keynotes, Customer eXperience, BizShui™ and energising your people and your events.',
     photo: clairePhoto,
     alt: 'Claire Boscq CSP',
@@ -27,6 +28,7 @@ const people = [
     key: 'andy',
     name: 'Andy Jarvis',
     role: 'The Digital King',
+    position: 'Chief Digital Officer and Co-Founder of Elevated eXperience',
     text: 'Keynotes, digital transformation, connected systems and HX | Hive eXperience.',
     photo: andyPhoto,
     alt: 'Andy Jarvis',
@@ -53,6 +55,7 @@ const people = [
             </div>
             <h2 class="display-sm">{p.name}</h2>
             <p class="role">{p.role}</p>
+            <p class="position">{p.position}</p>
             <p class="person-text">{p.text}</p>
             <a class:list={['btn', 'btn-block', p.btn]} href={p.href} target="_blank" rel="noopener noreferrer">
               {p.button} <Icon name="calendar" /><span class="sr-only"> (opens in a new tab)</span>
@@ -71,6 +74,7 @@ const people = [
   .person { padding: clamp(1.6rem, 2.8vw, 2.5rem); display: flex; flex-direction: column; align-items: center; text-align: center; gap: .9rem; }
   .person-photo { width: 10rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin-bottom: .5rem; }
   .person-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .position { font-weight: 600; line-height: 1.4; }
   .role { font-size: .8rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-solid, var(--color-gold)); }
   .person-text { color: rgb(255 255 255 / .8); font-size: .98rem; line-height: 1.6; margin-bottom: .5rem; }
   .person .btn { margin-top: auto; }

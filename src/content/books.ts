@@ -58,7 +58,7 @@ export const books = typeset({
       subtitle: '9 Keys to Feng Shui your Business for Success',
       author: 'Claire Boscq CSP',
       published: 'January 2022',
-      badge: 'Bestseller',
+      badge: 'Amazon bestseller in Business Feng Shui',
       href: 'https://www.amazon.co.uk/dp/B09QFNGJQY',
       text: 'Your surroundings shape how you think, feel and behave. Claire blends traditional Feng Shui with modern business to help you create workplaces that support people, delight customers and let growth flow.',
     },

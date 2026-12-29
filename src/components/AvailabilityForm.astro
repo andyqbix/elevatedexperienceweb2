@@ -1,8 +1,8 @@
 ---
-// "Check Availability" enquiry form. The site has no server, so submitting opens the visitor's own email app
-// with a completed message addressed to site.email; the visitor presses send there.
+// "Check Availability" enquiry form. Sends to api/enquire.js, which emails it to us through Resend.
+// If that ever fails, the visitor is offered their own email app with the enquiry already filled in.
 import Icon from '@/components/Icon.astro';
-import { site } from '@/data/site';
+import { site, links } from '@/data/site';
 const audience = ['Executive group (up to 50)', '50 to 150 attendees', '150 to 500 attendees', '500 to 1,500 attendees', '1,500+ attendees'];
 const engagement = ['Signature Keynote', 'Elevated eXperience Power Duo (Claire & Andy)', 'Executive Masterclass / Workshop', 'Event Host & Conference MC', 'Bespoke Corporate Keynote'];
 const budget = ['Under $5,000 USD', '$5,000 to $12,000 USD', '$12,000 to $20,000 USD', '$20,000+ USD', 'Flexible / International package to be discussed'];
@@ -11,52 +11,62 @@ const language = ['English', 'French', 'Bilingual (English and French)'];
 <div class="panel on-light" id="check-availability">
   <h3 class="display-sm">Check Availability</h3>
   <p class="intro">Share your event date, location, audience size and budget range to receive availability confirmation and a tailored proposal.</p>
-  <form action={`mailto:${site.email}`} method="post" enctype="text/plain" data-availability data-to={site.email}>
-    <div class="field"><label for="av-name">Your name *</label><input id="av-name" name="Name" type="text" autocomplete="name" placeholder="Full name" maxlength="120" required /></div>
-    <div class="field"><label for="av-email">Work email *</label><input id="av-email" name="Email" type="email" autocomplete="email" placeholder="name@organisation.com" maxlength="160" required /></div>
-    <div class="field"><label for="av-org">Organisation / event name</label><input id="av-org" name="Organisation / event" type="text" autocomplete="organization" placeholder="Company, association or conference" maxlength="160" /></div>
-    <div class="field"><label for="av-date">Event date *</label><input id="av-date" name="Event date" type="text" placeholder="e.g. 14 October 2027 or Q3 2027" maxlength="80" required /></div>
-    <div class="field"><label for="av-location">Event location *</label><input id="av-location" name="Event location" type="text" placeholder="City & Country (or Virtual / Hybrid)" maxlength="160" required /></div>
+  <form data-availability data-to={site.email}>
+    <div class="trap" aria-hidden="true"><label for="av-website">Leave this empty</label><input id="av-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+    <div class="field"><label for="av-name">Your name *</label><input id="av-name" name="name" type="text" autocomplete="name" placeholder="Full name" maxlength="120" required /></div>
+    <div class="field"><label for="av-email">Work email *</label><input id="av-email" name="email" type="email" autocomplete="email" placeholder="name@organisation.com" maxlength="160" required /></div>
+    <div class="field"><label for="av-org">Organisation / event name</label><input id="av-org" name="organisation" type="text" autocomplete="organization" placeholder="Company, association or conference" maxlength="160" /></div>
+    <div class="field"><label for="av-date">Event date *</label><input id="av-date" name="eventDate" type="text" placeholder="e.g. 14 October 2027 or Q3 2027" maxlength="80" required /></div>
+    <div class="field"><label for="av-location">Event location *</label><input id="av-location" name="location" type="text" placeholder="City & Country (or Virtual / Hybrid)" maxlength="160" required /></div>
     <div class="field"><label for="av-audience">Audience size *</label>
-      <select id="av-audience" name="Audience size" required><option value="">Select audience size</option>{audience.map((v) => <option>{v}</option>)}</select></div>
+      <select id="av-audience" name="audience" required><option value="">Select audience size</option>{audience.map((v) => <option>{v}</option>)}</select></div>
     <div class="field"><label for="av-type">Engagement type</label>
-      <select id="av-type" name="Engagement type">{engagement.map((v) => <option>{v}</option>)}</select></div>
+      <select id="av-type" name="engagement">{engagement.map((v) => <option>{v}</option>)}</select></div>
     <div class="field"><label for="av-budget">Estimated speaker budget *</label>
-      <select id="av-budget" name="Estimated speaker budget" required><option value="">Select budget range</option>{budget.map((v) => <option>{v}</option>)}</select></div>
+      <select id="av-budget" name="budget" required><option value="">Select budget range</option>{budget.map((v) => <option>{v}</option>)}</select></div>
     <div class="field"><label for="av-language">Preferred language</label>
-      <select id="av-language" name="Preferred language">{language.map((v) => <option>{v}</option>)}</select></div>
-    <div class="field"><label for="av-source">How did you hear from us?</label><input id="av-source" name="How did you hear from us" type="text" placeholder="e.g. LinkedIn, event, referral" maxlength="200" /></div>
-    <div class="field full"><label for="av-theme">Event theme &amp; desired outcomes</label><textarea id="av-theme" name="Event theme and desired outcomes" rows="4" maxlength="800" placeholder="Tell us about your event theme, audience profile and goals"></textarea></div>
+      <select id="av-language" name="language">{language.map((v) => <option>{v}</option>)}</select></div>
+    <div class="field"><label for="av-source">How did you hear about us?</label><input id="av-source" name="source" type="text" placeholder="e.g. LinkedIn, event, referral" maxlength="200" /></div>
+    <div class="field full"><label for="av-theme">Event theme &amp; desired outcomes</label><textarea id="av-theme" name="theme" rows="4" maxlength="2000" placeholder="Tell us about your event theme, audience profile and goals"></textarea></div>
     <div class="full foot">
       <button class="btn btn-primary" type="submit">Check Availability <Icon name="arrow" /></button>
-      <p class="note">This opens your email app with your details filled in, ready to send.</p>
+      <p class="note">We only use your details to answer your enquiry. See our <a href={links.privacy}>privacy policy</a>.</p>
+      <noscript><p class="note">This form needs JavaScript. Please email us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p></noscript>
     </div>
     <div class="full status" role="status" data-status></div>
   </form>
   <template data-done>
-    <p><strong>Almost there: please press send in your email app.</strong></p>
-    <p>If your email didn't open, copy your enquiry and send it to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-    <button type="button" class="copy" data-copy>Copy my enquiry</button>
+    <p><strong>Thank you, your enquiry is on its way to us.</strong></p>
+    <p>We will reply to the email address you gave us.</p>
+  </template>
+  <template data-failed>
+    <p><strong>Sorry, your enquiry didn't send.</strong></p>
+    <p>Please try again, or <a data-mailto href={`mailto:${site.email}`}>send it from your own email</a> to {site.email}.</p>
   </template>
 </div>
 
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-availability]');
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const entries = [...new FormData(form)].map(([k, v]) => [k, String(v).trim()] as const).filter(([, v]) => v);
-    const get = (k: string) => entries.find(([n]) => n === k)?.[1] ?? '';
-    const subject = `Check Availability: ${get('Organisation / event') || get('Name')}, ${get('Event date')}`;
-    const body = entries.map(([k, v]) => `${k}: ${v}`).join('\n');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    if (button.disabled) return;
     const status = form.querySelector<HTMLElement>('[data-status]')!;
-    const done = document.querySelector<HTMLTemplateElement>('template[data-done]')!;
-    status.replaceChildren(done.content.cloneNode(true));
-    const copy = status.querySelector<HTMLButtonElement>('[data-copy]')!;
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(`${subject}\n\n${body}`); copy.textContent = 'Copied'; }
-      catch { copy.textContent = 'Could not copy, please email us directly'; }
-    });
-    window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`;
+    const show = (name: string) => status.replaceChildren(document.querySelector<HTMLTemplateElement>(`template[data-${name}]`)!.content.cloneNode(true));
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    button.disabled = true;
+    status.textContent = 'Sending your enquiry...';
+    try {
+      const res = await fetch('/api/enquire/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      if (!res.ok || !(await res.json()).ok) throw new Error();
+      form.reset();
+      show('done');
+    } catch {
+      show('failed');
+      const lines = [...form.querySelectorAll<HTMLInputElement>('.field input, .field select, .field textarea')].filter((el) => el.value.trim())
+        .map((el) => `${el.labels![0].textContent!.replace(/[ *?]+$/, '')}: ${el.value.trim()}`);
+      status.querySelector<HTMLAnchorElement>('[data-mailto]')!.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('Check Availability: ' + (data.organisation || data.name))}&body=${encodeURIComponent(lines.join('\r\n'))}`;
+    } finally { button.disabled = false; }
   });
 </script>
 
@@ -74,9 +84,11 @@ const language = ['English', 'French', 'Bilingual (English and French)'];
   input:focus, select:focus, textarea:focus { border-color: var(--color-copper-deep); }
   .foot { display: grid; justify-items: start; gap: .8rem; margin-top: .35rem; }
   .note { font-size: .88rem; line-height: 1.5; color: #5d6067; }
+  .note a { color: var(--color-copper-deep); text-decoration: underline; text-underline-offset: .2em; }
+  .trap { position: absolute; left: -9999px; }
+  button:disabled { opacity: .6; cursor: progress; }
   .status { display: grid; gap: .5rem; font-size: .95rem; line-height: 1.5; }
   .status:empty { display: none; }
-  .status :global(a), .status :global(.copy) { color: var(--color-copper-deep); text-decoration: underline; text-underline-offset: .2em; }
-  .status :global(.copy) { justify-self: start; font-weight: 700; cursor: pointer; }
+  .status :global(a) { color: var(--color-copper-deep); text-decoration: underline; text-underline-offset: .2em; }
   @media (min-width: 40rem) { form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .full { grid-column: 1 / -1; } }
 </style>

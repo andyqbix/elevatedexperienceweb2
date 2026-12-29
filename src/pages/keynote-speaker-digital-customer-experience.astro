@@ -13,7 +13,7 @@ import { keynote as c } from '@/content/keynote';
 import { testimonials } from '@/data/testimonials';
 import { keynoteVideos } from '@/data/videos';
 import { rich, plain } from '@/lib/text';
-import ideaImg from '@/assets/photos/stage-qbix-conference.jpg';
+import ideaImg from '@/assets/photos/stage-duo-audience.jpg';
 import expImg from '@/assets/photos/stage-duo-dtc.jpg';
 
 const o = c.options;
@@ -49,7 +49,7 @@ const theme = {
         <p class="statement statement-gold mt-8 reveal">{c.bigIdea.closing}</p>
       </div>
       <div class="photo photo-frame reveal-img idea-photo">
-        <Image src={ideaImg} alt="Claire Boscq CSP introducing Andy Jarvis, CEO of QBIX, to a full room at the QBIX Digital Transformation Conference" widths={[600, 900, 1200, 1600, 2400]} sizes="(min-width: 64rem) 38vw, 92vw" quality={85} />
+        <Image src={ideaImg} alt="Andy Jarvis and Claire Boscq CSP on stage together in front of a conference audience" widths={[600, 900, 1200, 1600, 2400]} sizes="(min-width: 64rem) 38vw, 92vw" quality={85} />
       </div>
     </div>
   </section>
@@ -199,9 +199,8 @@ const theme = {
 
 <style>
   .rel { position: relative; }
-  /* QBIX conference: square crop keeps the screen, Claire and the QBIX lectern in view */
   .idea-photo { aspect-ratio: 1; width: 100%; max-width: 34rem; margin-inline: auto; }
-  .idea-photo :global(img) { object-position: 26% 50%; }
+  .idea-photo :global(img) { object-position: 50% 60%; }
   .tall { aspect-ratio: 4 / 5; width: 100%; max-width: 32rem; margin-inline: auto; }
   .take { margin-top: clamp(2.5rem, 5vw, 4rem); }
   .tk { padding: clamp(1.6rem, 2.6vw, 2.25rem); display: flex; flex-direction: column; gap: .8rem; }

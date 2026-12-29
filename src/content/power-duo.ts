@@ -34,6 +34,7 @@ export const powerDuo = typeset({
     claire: {
       name: 'CLAIRE BOSCQ CSP',
       role: 'The CX Energiser',
+      position: 'CEO and Co-Founder of Elevated eXperience',
       areas: 'Human Emotion. Employee Culture. Customer eXperience.',
       lead: 'The human connection behind Elevated eXperience™.',
       bio: [
@@ -51,7 +52,7 @@ export const powerDuo = typeset({
       full: [
         '**Claire Boscq CSP**, the **CX Energiser**, has been ranked among the **Top 10 Customer eXperience Global Gurus for nine consecutive years**. In 2026, she earned the prestigious **Certified Speaking Professional (CSP)** designation, held by fewer than 10% of professional speakers globally, and was named **VSAI Breakthrough Speaker of the Year**.',
         'With over 30 years of expertise in Customer eXperience, mystery shopping and employee culture, Claire created **BizShui™**, her unique approach blending Eastern Feng Shui wisdom with Western business strategies to energise people, harmonise spaces and lead with heart.',
-        'Author of five books, including two best-sellers, Claire is also Co-Founder of **Elevated eXperience** alongside Andy Jarvis, the Digital King. Together, they help organisations reduce friction between digital, employee and customer interactions to elevate eXperiences and accelerate business growth.',
+        'Author of five books, including two best-sellers, Claire is also CEO and Co-Founder of **Elevated eXperience** alongside Andy Jarvis, the Digital King. Together, they help organisations reduce friction between digital, employee and customer interactions to elevate eXperiences and accelerate business growth.',
         'Described by event organisers as **“in a league of her own”**, Claire has electrified stages in over 30 countries and travelled across six continents, bringing a global understanding of people, cultures and human connection. With infectious energy, captivating storytelling and her signature French flair, she creates unforgettable eXperiences in English and French, leaving audiences inspired, uplifted, connected and empowered to take action.',
       ],
       signoff: 'Elevating eXperiences, one heartbeat at a time.',
@@ -60,6 +61,7 @@ export const powerDuo = typeset({
     andy: {
       name: 'ANDY JARVIS',
       role: 'The Digital King',
+      position: 'Chief Digital Officer and Co-Founder of Elevated eXperience',
       areas: 'Digital Architecture. Systems Intelligence. Business Performance.',
       lead: 'The digital intelligence behind Elevated eXperience™.',
       bio: [
@@ -75,7 +77,7 @@ export const powerDuo = typeset({
       ],
       expandLabel: "READ ANDY'S FULL BIOGRAPHY",
       full: [
-        'Andy Jarvis is the Digital King, an international keynote speaker, author and Integrated Digital eXperience Architect. With more than 30 years of hands-on experience, Andy has designed, scaled and governed complex digital ecosystems across financial services, telecoms and global enterprise.',
+        'Andy Jarvis, Chief Digital Officer and Co-Founder of **Elevated eXperience**, is the Digital King, an international keynote speaker, author and Integrated Digital eXperience Architect. With more than 30 years of hands-on experience, Andy has designed, scaled and governed complex digital ecosystems across financial services, telecoms and global enterprise.',
         'He has built low-latency global infrastructure for New York hedge funds, led major digital transformation programmes and helped scale multinational family offices from 60 to more than 600 employees. He was also the architect behind the spin-out and sale of a global IoT business. Through all of it, one lesson has stuck: complexity slows businesses down, simplicity gets things moving.',
         'Andy believes technology should make life simpler, safer and more human, because technology alone does not transform a business, people do. Change works when people understand it, trust it and feel confident enough to embrace it. And while automation buys you time, humanity buys you loyalty.',
         "No jargon. No tech for tech's sake. Just straight-talking Yorkshire common sense, smart technology and a focus on turning complexity into clarity and ideas into action.",
