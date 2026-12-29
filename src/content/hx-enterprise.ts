@@ -90,7 +90,7 @@ export const hxEnterprise = typeset({
   testimonials: hxLanding.testimonials,
   cta: {
     heading: 'Ready to Bring HX to Your Organisation?',
-    email: 'hx@elevatedexperience.vip',
+    email: 'enterprise@elevatedexperience.vip',
     primary: 'Talk to us about HXEnterprise',
     secondary: 'Book a Call',
   },
