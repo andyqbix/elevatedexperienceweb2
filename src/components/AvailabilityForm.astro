@@ -23,8 +23,9 @@ const language = ['English', 'French', 'Bilingual (English and French)'];
       <select id="av-type" name="Engagement type">{engagement.map((v) => <option>{v}</option>)}</select></div>
     <div class="field"><label for="av-budget">Estimated speaker budget *</label>
       <select id="av-budget" name="Estimated speaker budget" required><option value="">Select budget range</option>{budget.map((v) => <option>{v}</option>)}</select></div>
-    <div class="field full"><label for="av-language">Preferred language</label>
+    <div class="field"><label for="av-language">Preferred language</label>
       <select id="av-language" name="Preferred language">{language.map((v) => <option>{v}</option>)}</select></div>
+    <div class="field"><label for="av-source">How did you hear from us?</label><input id="av-source" name="How did you hear from us" type="text" placeholder="e.g. LinkedIn, event, referral" maxlength="200" /></div>
     <div class="field full"><label for="av-theme">Event theme &amp; desired outcomes</label><textarea id="av-theme" name="Event theme and desired outcomes" rows="4" maxlength="800" placeholder="Tell us about your event theme, audience profile and goals"></textarea></div>
     <div class="full foot">
       <button class="btn btn-primary" type="submit">Check Availability <Icon name="arrow" /></button>
