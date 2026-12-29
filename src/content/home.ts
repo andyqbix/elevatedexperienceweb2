@@ -37,7 +37,7 @@ export const home = typeset({
     eyebrow: 'WHY US? THE POWER DUO',
     heading: 'Where Yin Meets Yang. Where Human Emotion Meets Digital Intelligence.',
     promise: 'A More Soulful Way of Doing Business.',
-    credibility: 'Six Decades of Expertise. Two Complementary Energies. One Shared Mission.',
+    credibility: 'Six Decades of Expertise. Six Books. Two Complementary Energies. One Shared Mission.',
     body: [
       'What happens when you bring together the ancient wisdom of Feng Shui, the power of human emotion and the intelligence of modern technology?',
       '**You get the Power Duo.**',

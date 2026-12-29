@@ -5,7 +5,9 @@ import PageHero from '@/components/PageHero.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
 import { powerDuo as c } from '@/content/power-duo';
-import { rich } from '@/lib/text';
+import BookShelf from '@/components/BookShelf.astro';
+import { books } from '@/content/books';
+import { rich, withBooksLink } from '@/lib/text';
 import heroImg from '@/assets/photos/stage-duo-close.jpg';
 import duoPhoto from '@/assets/photos/duo-fcc-portrait.jpg'; // _DSC8994
 import clairePhoto from '@/assets/photos/claire-portrait-csp.jpg';
@@ -35,7 +37,7 @@ const swatches = [
       <div class="two-copy">
         <p class="eyebrow reveal">{c.powerOfTwo.eyebrow}</p>
         <h2 class="display-md mt-6 reveal">{c.powerOfTwo.heading}</h2>
-        <p class="sub reveal">{c.powerOfTwo.sub}</p>
+        <p class="sub reveal" set:html={withBooksLink(c.powerOfTwo.sub)} />
         <div class="prose-ee reveal">
           {c.powerOfTwo.body.map((p) => <p set:html={rich(p)} />)}
         </div>
@@ -101,6 +103,21 @@ const swatches = [
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- OUR BOOKS STRIP -->
+  <section class="section-tight bg-ink" id="books">
+    <div class="wrap">
+      <div class="books-head reveal">
+        <div>
+          <p class="eyebrow">{books.strip.eyebrow}</p>
+          <h2 class="display-md mt-6">{books.strip.heading}</h2>
+          <p class="lede mt-3">{books.strip.text}</p>
+        </div>
+        <a class="btn btn-ghost" href={books.strip.cta.href}>{books.strip.cta.label} <Icon name="arrow" /></a>
+      </div>
+      <BookShelf />
     </div>
   </section>
 
@@ -183,6 +200,7 @@ const swatches = [
 </Base>
 
 <style>
+  .books-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.75rem 3rem; margin-bottom: clamp(1.25rem, 3vw, 2.25rem); }
   .relative { position: relative; }
   .head-center { text-align: center; display: grid; justify-items: center; gap: 1.5rem; max-width: 56rem; margin: 0 auto clamp(3rem, 6vw, 5rem); }
 

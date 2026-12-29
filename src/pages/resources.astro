@@ -13,6 +13,8 @@ import cx from '@/assets/brand/cx-colour.png';
 import hxHome from '@/assets/hx/hx-feature-home.png';
 import { links } from '@/data/site';
 import ArticleCard from '@/components/ArticleCard.astro';
+import BookCover from '@/components/BookCover.astro';
+import { books } from '@/content/books';
 import { getPosts } from '@/lib/sanity';
 
 // Articles come from Sanity. If there are none, the article section is hidden (the brief says to
@@ -31,6 +33,23 @@ const topics = [...new Set(posts.flatMap((p) => p.topics || []))];
       <p class="kicker metal-gold r-line">{c.hero.line}</p>
       <div class="prose-ee r-body">{c.hero.body.map((p) => <p set:html={rich(p)} />)}</div>
       <p class="statement r-close">{c.hero.closing}</p>
+    </div>
+  </section>
+
+  <!-- OUR BOOKS FEATURE -->
+  <section class="section-tight bg-charcoal bk" aria-labelledby="books-feature">
+    <div class="wrap">
+      <div class="bk-card reveal">
+        <div class="bk-copy">
+          <p class="eyebrow">{books.feature.eyebrow}</p>
+          <h2 class="display-md" id="books-feature">{books.feature.heading}</h2>
+          <p class="bk-text" set:html={rich(books.feature.text)} />
+          <a class="btn btn-gold" href={books.feature.cta.href}>{books.feature.cta.label} <Icon name="arrow" /></a>
+        </div>
+        <div class="bk-covers">
+          {books.featured.map((b) => <a href={`${links.books}#${b.key}`}><BookCover id={b.key} alt={`${b.title} by ${b.author}`} sizes="(min-width: 64rem) 15rem, 38vw" /></a>)}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -119,6 +138,13 @@ const topics = [...new Set(posts.flatMap((p) => p.topics || []))];
 </Base>
 
 <style>
+  .bk { padding-bottom: 0; }
+  .bk-card { display: grid; gap: 2.5rem; align-items: center; padding: clamp(1.75rem, 5vw, 4rem); border-radius: 1.25rem; background: linear-gradient(110deg, #52261d, #2c2110 55%, #0a2748); }
+  .bk-copy { display: grid; justify-items: start; gap: 1.25rem; }
+  .bk-text { color: rgb(255 255 255 / .86); max-width: 48ch; }
+  .bk-covers { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: clamp(1.75rem, 4vw, 3rem); max-width: 34rem; padding-right: .75rem; }
+  .bk-covers a:hover :global(.book) { transform: perspective(60rem) rotateY(0deg) translateY(-.6rem); }
+  @media (min-width: 64rem) { .bk-card { grid-template-columns: 1fr 1fr; } }
   .hx-card { display: grid; overflow: hidden; text-decoration: none; color: #fff; }
   .hx-card-img { background: #f8f4ec; }
   .hx-card-img :global(img) { width: 100%; height: auto; display: block; }

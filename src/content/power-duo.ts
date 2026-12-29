@@ -17,7 +17,7 @@ export const powerDuo = typeset({
   powerOfTwo: {
     eyebrow: 'THE POWER OF TWO',
     heading: 'Where Yin Meets Yang. Where Human Emotion Meets Digital Intelligence.',
-    sub: 'Six Decades of Expertise. Two Complementary Energies. One Powerful Partnership.',
+    sub: 'Six Decades of Expertise. Six Books. Two Complementary Energies. One Powerful Partnership.',
     body: [
       'What happens when you bring together the ancient wisdom of Feng Shui, the power of human emotion and the intelligence of modern technology?',
       '**You get the Power Duo.**',

@@ -17,6 +17,10 @@ export const books = typeset({
   },
   buy: 'BUY ON AMAZON',
   insideLabel: 'Inside the book',
+  // Strip on the Power Duo page
+  strip: { eyebrow: 'SIX BOOKS', heading: 'We Wrote the Books on It.', text: 'Five by Claire, one by Andy. Pick one from the shelf to find out more.', cta: { label: 'EXPLORE OUR BOOKS', href: links.books } },
+  // Feature on the Resources page
+  feature: { eyebrow: 'OUR BOOKS', heading: 'Take Our Thinking Home With You.', text: 'Start with the two newest: *When Work Works* by Claire Boscq CSP and *Digital King* by Andy Jarvis. Then discover four more books on service, care and the energy of great workplaces.', cta: { label: 'EXPLORE ALL SIX BOOKS', href: links.books } },
   latest: { eyebrow: 'NEW IN 2026', heading: 'One for the Heart of Your Business. One for Its Systems.' },
   featured: [
     {
@@ -54,6 +58,7 @@ export const books = typeset({
       subtitle: '9 Keys to Feng Shui your Business for Success',
       author: 'Claire Boscq CSP',
       published: 'January 2022',
+      badge: 'Bestseller',
       href: 'https://www.amazon.co.uk/dp/B09QFNGJQY',
       text: 'Your surroundings shape how you think, feel and behave. Claire blends traditional Feng Shui with modern business to help you create workplaces that support people, delight customers and let growth flow.',
     },

@@ -9,6 +9,8 @@ export function rich(s: string): string {
     .replace(/(\w)'(\w)/g, '$1’$2')
     .replace(/(\w)'(\s|$)/g, '$1’$2');
 }
+/** As rich(), with the words "Six Books" linked to the Our Books page. */
+export const withBooksLink = (s: string) => rich(s).replace('Six Books', '<a class="books-link" href="/books/">Six Books</a>');
 export const plain = (s: string) => s.replace(/\*\*/g, '').replace(/(\w)'(\w)/g, '$1’$2');
 
 // Applies typographic apostrophes to every piece of copy in a content object, so templates can print

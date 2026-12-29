@@ -8,7 +8,7 @@ import ShowreelButton from '@/components/ShowreelButton.astro';
 import Journey from '@/components/Journey.astro';
 import { shineStages } from '@/content/shine';
 import { home as c } from '@/content/home';
-import { rich } from '@/lib/text';
+import { rich, withBooksLink } from '@/lib/text';
 import duo from '@/assets/photos/duo-studio-b-cutout.png';
 import imgKeynote from '@/assets/photos/stage-duo-close.jpg';
 import imgMasterclass from '@/assets/photos/masterclass-03.jpg';
@@ -99,7 +99,7 @@ const serviceAlt = {
         <p class="eyebrow reveal">{c.whyUs.eyebrow}</p>
         <h2 class="display-md mt-6 reveal">{c.whyUs.heading}</h2>
         <p class="kicker promise reveal">{c.whyUs.promise}</p>
-        <p class="cred reveal">{c.whyUs.credibility}</p>
+        <p class="cred reveal" set:html={withBooksLink(c.whyUs.credibility)} />
         <div class="prose-ee reveal">
           {c.whyUs.body.map((p) => <p set:html={rich(p)} />)}
         </div>
